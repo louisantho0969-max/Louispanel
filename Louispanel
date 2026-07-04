@@ -1,294 +1,392 @@
--- Rainbow Fly Panel + Loading Stylé + Invisible - Version Complète
-local player = game.Players.LocalPlayer
-local playerGui = player:WaitForChild("PlayerGui")
+-- Delta Roblox Universal Script - Hacker Theme
+-- Fly, Noclip, TP Tool (Invisible), Float Toggle
+-- Multicolored Panel with Loading Animation
 
--- ==================== CHARGEMENT STYLÉ ====================
-local loadingGui = Instance.new("ScreenGui")
-loadingGui.Name = "StylishLoader"
-loadingGui.Parent = playerGui
-loadingGui.ResetOnSpawn = false
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
 
-local loadingFrame = Instance.new("Frame")
-loadingFrame.Name = "LoadingFrame"
-loadingFrame.Parent = loadingGui
-loadingFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-loadingFrame.Size = UDim2.new(0, 320, 0, 180)
-loadingFrame.Position = UDim2.new(0.5, -160, 0.5, -90)
-
-local loadingCorner = Instance.new("UICorner")
-loadingCorner.CornerRadius = UDim.new(0, 20)
-loadingCorner.Parent = loadingFrame
-
-local icon = Instance.new("ImageLabel")
-icon.Name = "Icon"
-icon.Parent = loadingFrame
-icon.BackgroundTransparency = 1
-icon.Size = UDim2.new(0, 80, 0, 80)
-icon.Position = UDim2.new(0.5, -40, 0.2, 0)
-icon.Image = "rbxassetid://3926305904" 
-icon.ImageColor3 = Color3.fromRGB(0, 255, 200)
-
-local iconCorner = Instance.new("UICorner")
-iconCorner.CornerRadius = UDim.new(0, 16)
-iconCorner.Parent = icon
-
-local loadingText = Instance.new("TextLabel")
-loadingText.Name = "LoadingText"
-loadingText.Parent = loadingFrame
-loadingText.BackgroundTransparency = 1
-loadingText.Size = UDim2.new(1, 0, 0, 40)
-loadingText.Position = UDim2.new(0, 0, 0.65, 0)
-loadingText.Font = Enum.Font.GothamBold
-loadingText.Text = "CHARGEMENT..."
-loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
-loadingText.TextScaled = true
-
-task.spawn(function()
-    while loadingGui.Parent do
-        icon.Rotation = icon.Rotation + 8
-        task.wait(0.03)
-    end
-end)
-
-local function loadingRainbow()
-    for i = 0, 1, 0.015 do
-        local color = Color3.fromHSV(i, 1, 1)
-        loadingFrame.BorderColor3 = color
-        icon.ImageColor3 = color
-        loadingText.TextColor3 = color
-        task.wait(0.04)
-    end
-end
-task.spawn(loadingRainbow)
-
-task.wait(3)
-loadingFrame:TweenSizeAndPosition(UDim2.new(0,0,0,0), UDim2.new(0.5,0,0.5,0), Enum.EasingDirection.Out, Enum.EasingStyle.Quint, 0.6, true)
-task.wait(0.7)
-loadingGui:Destroy()
-
--- ==================== PANEL PRINCIPAL ====================
-local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "RainbowFlyPanel"
-screenGui.Parent = playerGui
-screenGui.ResetOnSpawn = false
-
-local mainFrame = Instance.new("Frame")
-mainFrame.Name = "MainFrame"
-mainFrame.Parent = screenGui
-mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-mainFrame.BorderSizePixel = 0
-mainFrame.Position = UDim2.new(0.4, 0, 0.2, 0) -- légèrement remonté
-mainFrame.Size = UDim2.new(0, 240, 0, 340) -- agrandi
-mainFrame.Active = true
-mainFrame.Draggable = true
-
-local uiCorner = Instance.new("UICorner")
-uiCorner.CornerRadius = UDim.new(0, 12)
-uiCorner.Parent = mainFrame
-
--- Titre
-local title = Instance.new("TextLabel")
-title.Name = "Title"
-title.Parent = mainFrame
-title.BackgroundTransparency = 1
-title.Size = UDim2.new(1, 0, 0, 40)
-title.Font = Enum.Font.GothamBold
-title.Text = "🌈 Fly Panel"
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
-title.TextScaled = true
-
--- Bouton Fermer
-local closeButton = Instance.new("TextButton")
-closeButton.Name = "CloseButton"
-closeButton.Parent = mainFrame
-closeButton.BackgroundColor3 = Color3.fromRGB(220, 20, 20)
-closeButton.Position = UDim2.new(1, -30, 0, 5)
-closeButton.Size = UDim2.new(0, 25, 0, 25)
-closeButton.Font = Enum.Font.GothamBold
-closeButton.Text = "X"
-closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-closeButton.TextScaled = true
-
-local closeCorner = Instance.new("UICorner")
-closeCorner.CornerRadius = UDim.new(0, 8)
-closeCorner.Parent = closeButton
-
--- Fonction création bouton
-local function createButton(name, text, posY, color)
-    local btn = Instance.new("TextButton")
-    btn.Name = name
-    btn.Parent = mainFrame
-    btn.BackgroundColor3 = color
-    btn.Position = UDim2.new(0.1, 0, posY, 0)
-    btn.Size = UDim2.new(0.8, 0, 0, 40)
-    btn.Font = Enum.Font.GothamSemibold
-    btn.Text = text
-    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.TextScaled = true
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 10)
-    corner.Parent = btn
-    return btn
-end
-
-local flyButton    = createButton("FlyButton",    "FLY ON",           0.20, Color3.fromRGB(0, 170, 0))
-local ijButton     = createButton("IJButton",     "INFINITE JUMP ON", 0.33, Color3.fromRGB(0, 120, 255))
-local jdButton     = createButton("JohnDoeButton","JOHN DOE",          0.46, Color3.fromRGB(139, 0, 139))
-local r6Button     = createButton("R6Button",     "R6",               0.59, Color3.fromRGB(255, 140, 0))
-local noclipButton = createButton("NoclipButton","NOCLIP ON",         0.72, Color3.fromRGB(0, 200, 100))
-local invisButton  = createButton("InvisButton",  "INVISIBLE ON",     0.85, Color3.fromRGB(100, 100, 255))
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local root = character:WaitForChild("HumanoidRootPart")
 
 -- Variables
-local flyLoaded = false
-local ijEnabled = false
-local ijConnection = nil
-local noclipEnabled = false
-local noclipConnection = nil
-local invisEnabled = false
-local character = player.Character or player.CharacterAdded:Wait()
+local flying = false
+local noclipping = false
+local floating = false
+local tpTool = nil
+local floatConnection = nil
+local flyVelocity = Vector3.new(0, 0, 0)
+local flySpeed = 50
+local noclipSpeed = 2
 
--- Rainbow Effect
-local function rainbowEffect()
-    while mainFrame.Parent do
-        for i = 0, 1, 0.01 do
-            if not mainFrame.Parent then break end
-            local color = Color3.fromHSV(i, 1, 1)
-            mainFrame.BorderColor3 = color
-            title.TextColor3 = color
-            task.wait(0.03)
-        end
-    end
-end
+-- Create GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DeltaHackerPanel"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = CoreGui
 
--- Fly
-local function loadFly()
-    if flyLoaded then return end
-    flyLoaded = true
-    pcall(function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))()
-    end)
-end
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 500)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -250)
+mainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
 
-local function toggleFly(on)
-    if not flyLoaded then loadFly() end
-    pcall(function()
-        if character and character:FindFirstChild("Humanoid") then
-            character.Humanoid.PlatformStand = on
-        end
-    end)
-end
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 8)
+corner.Parent = mainFrame
 
--- Infinite Jump
-local function toggleInfiniteJump(enable)
-    ijEnabled = enable
-    if enable then
-        if not ijConnection then
-            ijConnection = game:GetService("UserInputService").JumpRequest:Connect(function()
-                if ijEnabled and player.Character and player.Character:FindFirstChild("Humanoid") then
-                    player.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-                end
-            end)
-        end
-        ijButton.Text = "INFINITE JUMP OFF"
-        ijButton.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
-    else
-        if ijConnection then ijConnection:Disconnect() ijConnection = nil end
-        ijButton.Text = "INFINITE JUMP ON"
-        ijButton.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
-    end
-end
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0, 255, 100)
+stroke.Thickness = 2
+stroke.Parent = mainFrame
 
--- Noclip
-local function toggleNoclip(enable)
-    noclipEnabled = enable
-    if enable then
-        if not noclipConnection then
-            noclipConnection = game:GetService("RunService").Stepped:Connect(function()
-                if noclipEnabled and character then
-                    for _, v in pairs(character:GetDescendants()) do
-                        if v:IsA("BasePart") then v.CanCollide = false end
-                    end
-                end
-            end)
-        end
-        noclipButton.Text = "NOCLIP OFF"
-        noclipButton.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
-    else
-        if noclipConnection then noclipConnection:Disconnect() noclipConnection = nil end
-        if character then
-            for _, v in pairs(character:GetDescendants()) do
-                if v:IsA("BasePart") then v.CanCollide = true end
-            end
-        end
-        noclipButton.Text = "NOCLIP ON"
-        noclipButton.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
-    end
-end
+-- Title Bar
+local titleBar = Instance.new("Frame")
+titleBar.Size = UDim2.new(1, 0, 0, 40)
+titleBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+titleBar.BorderSizePixel = 0
+titleBar.Parent = mainFrame
 
--- Invisible
-local function toggleInvisible(enable)
-    invisEnabled = enable
-    pcall(function()
-        if enable then
-            loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Invisible-87066"))()
-            invisButton.Text = "INVISIBLE OFF"
-            invisButton.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
-        else
-            -- Tentative de désactiver l'invisibilité
-            if character then
-                for _, v in pairs(character:GetDescendants()) do
-                    if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
-                        v.Transparency = 0
-                    elseif v:IsA("Decal") then
-                        v.Transparency = 0
-                    end
-                end
-                local humanoid = character:FindFirstChild("Humanoid")
-                if humanoid then
-                    humanoid:ChangeState(Enum.HumanoidStateType.Running)
-                end
-            end
-            invisButton.Text = "INVISIBLE ON"
-            invisButton.BackgroundColor3 = Color3.fromRGB(100, 100, 255)
-        end
-    end)
-end
+local titleCorner = Instance.new("UICorner")
+titleCorner.CornerRadius = UDim.new(0, 8)
+titleCorner.Parent = titleBar
 
--- Autres fonctions
-local function activateJohnDoe()
-    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-John-Doe-131661"))() end)
-end
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -80, 1, 0)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "DELTA HACKER"
+title.TextColor3 = Color3.fromRGB(0, 255, 100)
+title.TextScaled = true
+title.Font = Enum.Font.Code
+title.Parent = titleBar
 
-local function activateR6()
-    pcall(function() loadstring(game:HttpGet("https://pastebin.com/raw/jHGVauVX", true))() end)
-end
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -35, 0, 5)
+closeBtn.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.new(1,1,1)
+closeBtn.TextScaled = true
+closeBtn.Font = Enum.Font.Code
+closeBtn.Parent = titleBar
 
--- Connexions
-flyButton.MouseButton1Click:Connect(function()
-    local isOn = flyButton.Text == "FLY ON"
-    if isOn then
-        flyButton.Text = "FLY OFF"; flyButton.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
-        toggleFly(true)
-    else
-        flyButton.Text = "FLY ON"; flyButton.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
-        toggleFly(false)
-    end
-end)
-
-ijButton.MouseButton1Click:Connect(function() toggleInfiniteJump(not ijEnabled) end)
-jdButton.MouseButton1Click:Connect(activateJohnDoe)
-r6Button.MouseButton1Click:Connect(activateR6)
-noclipButton.MouseButton1Click:Connect(function() toggleNoclip(not noclipEnabled) end)
-invisButton.MouseButton1Click:Connect(function() toggleInvisible(not invisEnabled) end)
-
-player.CharacterAdded:Connect(function(new) character = new end)
-
-closeButton.MouseButton1Click:Connect(function()
-    if ijConnection then ijConnection:Disconnect() end
-    if noclipConnection then noclipConnection:Disconnect() end
+closeBtn.MouseButton1Click:Connect(function()
     screenGui:Destroy()
 end)
 
-task.spawn(rainbowEffect)
+-- Loading Screen
+local loadingFrame = Instance.new("Frame")
+loadingFrame.Size = UDim2.new(1, 0, 1, 0)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+loadingFrame.ZIndex = 10
+loadingFrame.Parent = mainFrame
 
-print("✅ Panel avec Invisible ON/OFF chargé !")
+local loadingCorner = Instance.new("UICorner")
+loadingCorner.CornerRadius = UDim.new(0, 8)
+loadingCorner.Parent = loadingFrame
+
+local loadingTitle = Instance.new("TextLabel")
+loadingTitle.Size = UDim2.new(0.8, 0, 0.2, 0)
+loadingTitle.Position = UDim2.new(0.1, 0, 0.2, 0)
+loadingTitle.BackgroundTransparency = 1
+loadingTitle.Text = "INITIALIZING DELTA..."
+loadingTitle.TextColor3 = Color3.fromRGB(0, 255, 150)
+loadingTitle.TextScaled = true
+loadingTitle.Font = Enum.Font.Code
+loadingTitle.Parent = loadingFrame
+
+local loadingBarBg = Instance.new("Frame")
+loadingBarBg.Size = UDim2.new(0.7, 0, 0.05, 0)
+loadingBarBg.Position = UDim2.new(0.15, 0, 0.6, 0)
+loadingBarBg.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+loadingBarBg.Parent = loadingFrame
+
+local loadingBarCorner = Instance.new("UICorner")
+loadingBarCorner.Parent = loadingBarBg
+
+local loadingBar = Instance.new("Frame")
+loadingBar.Size = UDim2.new(0, 0, 1, 0)
+loadingBar.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+loadingBar.Parent = loadingBarBg
+
+local loadingBarCorner2 = Instance.new("UICorner")
+loadingBarCorner2.Parent = loadingBar
+
+-- Hacker loading animation
+local hackerText = Instance.new("TextLabel")
+hackerText.Size = UDim2.new(0.9, 0, 0.3, 0)
+hackerText.Position = UDim2.new(0.05, 0, 0.7, 0)
+hackerText.BackgroundTransparency = 1
+hackerText.Text = ""
+hackerText.TextColor3 = Color3.fromRGB(0, 200, 100)
+hackerText.TextScaled = true
+hackerText.Font = Enum.Font.Code
+hackerText.Parent = loadingFrame
+
+-- Fake loading
+local loadProgress = 0
+local loadingComplete = false
+
+spawn(function()
+    local texts = {"BREACHING FIREWALL...", "INJECTING PAYLOAD...", "BYPASSING ANTICHEAT...", "CONNECTING TO MATRIX..."}
+    local idx = 1
+    while not loadingComplete do
+        hackerText.Text = texts[idx]
+        idx = (idx % #texts) + 1
+        wait(0.4)
+    end
+end)
+
+for i = 1, 100 do
+    loadProgress = i / 100
+    loadingBar:TweenSize(UDim2.new(loadProgress, 0, 1, 0), "Out", "Linear", 0.03, true)
+    wait(0.03)
+end
+
+loadingComplete = true
+hackerText.Text = "ACCESS GRANTED"
+wait(1.2)
+
+-- Fade out loading
+TweenService:Create(loadingFrame, TweenInfo.new(0.6, Enum.EasingStyle.Quad), {BackgroundTransparency = 1}):Play()
+for _, child in pairs(loadingFrame:GetChildren()) do
+    if child:IsA("TextLabel") then
+        TweenService:Create(child, TweenInfo.new(0.6), {TextTransparency = 1}):Play()
+    elseif child:IsA("Frame") then
+        TweenService:Create(child, TweenInfo.new(0.6), {BackgroundTransparency = 1}):Play()
+    end
+end
+wait(0.7)
+loadingFrame:Destroy()
+
+-- Main Content
+local content = Instance.new("ScrollingFrame")
+content.Size = UDim2.new(1, -20, 1, -60)
+content.Position = UDim2.new(0, 10, 0, 50)
+content.BackgroundTransparency = 1
+content.ScrollBarThickness = 6
+content.ScrollBarImageColor3 = Color3.fromRGB(0, 255, 100)
+content.Parent = mainFrame
+
+local listLayout = Instance.new("UIListLayout")
+listLayout.Padding = UDim.new(0, 10)
+listLayout.Parent = content
+
+-- Buttons Style
+local function createToggleButton(text, callback)
+    local btnFrame = Instance.new("Frame")
+    btnFrame.Size = UDim2.new(1, -20, 0, 50)
+    btnFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    btnFrame.Parent = content
+    
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 6)
+    btnCorner.Parent = btnFrame
+    
+    local btnStroke = Instance.new("UIStroke")
+    btnStroke.Color = Color3.fromRGB(0, 180, 80)
+    btnStroke.Thickness = 1.5
+    btnStroke.Parent = btnFrame
+    
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.new(0.7, 0, 1, 0)
+    label.BackgroundTransparency = 1
+    label.Text = text
+    label.TextColor3 = Color3.fromRGB(200, 255, 200)
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.Font = Enum.Font.Code
+    label.TextScaled = true
+    label.Parent = btnFrame
+    
+    local toggle = Instance.new("TextButton")
+    toggle.Size = UDim2.new(0.25, 0, 0.7, 0)
+    toggle.Position = UDim2.new(0.72, 0, 0.15, 0)
+    toggle.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+    toggle.Text = "OFF"
+    toggle.TextColor3 = Color3.new(1,1,1)
+    toggle.Font = Enum.Font.Code
+    toggle.TextScaled = true
+    toggle.Parent = btnFrame
+    
+    local togCorner = Instance.new("UICorner")
+    togCorner.Parent = toggle
+    
+    local enabled = false
+    toggle.MouseButton1Click:Connect(function()
+        enabled = not enabled
+        if enabled then
+            toggle.BackgroundColor3 = Color3.fromRGB(0, 180, 80)
+            toggle.Text = "ON"
+        else
+            toggle.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+            toggle.Text = "OFF"
+        end
+        callback(enabled)
+    end)
+    
+    return btnFrame
+end
+
+-- Fly Toggle
+createToggleButton("FLY (Hold Space/Shift)", function(state)
+    flying = state
+    if flying then
+        humanoid.PlatformStand = true
+    else
+        humanoid.PlatformStand = false
+        flyVelocity = Vector3.new(0,0,0)
+    end
+end)
+
+-- Noclip Toggle
+createToggleButton("NOCLIP", function(state)
+    noclipping = state
+    if noclipping then
+        for _, part in pairs(character:GetDescendants()) do
+            if part:IsA("BasePart") and part.CanCollide then
+                part.CanCollide = false
+            end
+        end
+    end
+end)
+
+-- Float Toggle
+createToggleButton("FLOAT (Anti-Void)", function(state)
+    floating = state
+    if floating and not floatConnection then
+        floatConnection = RunService.RenderStepped:Connect(function()
+            if not character or not root then return end
+            if floating and (root.Position.Y < workspace.FallenPartsDestroyHeight + 50) then
+                root.Velocity = Vector3.new(root.Velocity.X, 0, root.Velocity.Z)
+                root.CFrame = root.CFrame + Vector3.new(0, 0.5, 0) -- subtle float
+            end
+        end)
+    elseif not floating and floatConnection then
+        floatConnection:Disconnect()
+        floatConnection = nil
+    end
+end)
+
+-- TP Tool Button
+local tpBtn = Instance.new("TextButton")
+tpBtn.Size = UDim2.new(1, -20, 0, 50)
+tpBtn.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+tpBtn.Text = "GIVE TP TOOL (Invisible)"
+tpBtn.TextColor3 = Color3.fromRGB(0, 255, 200)
+tpBtn.Font = Enum.Font.Code
+tpBtn.TextScaled = true
+tpBtn.Parent = content
+
+local tpCorner = Instance.new("UICorner")
+tpCorner.Parent = tpBtn
+
+local tpStroke = Instance.new("UIStroke")
+tpStroke.Color = Color3.fromRGB(0, 150, 255)
+tpStroke.Parent = tpBtn
+
+tpBtn.MouseButton1Click:Connect(function()
+    if tpTool then tpTool:Destroy() end
+    
+    tpTool = Instance.new("Tool")
+    tpTool.Name = "TeleportTool"
+    tpTool.RequiresHandle = false
+    tpTool.Parent = player.Backpack
+    
+    local handle = Instance.new("Part")
+    handle.Name = "Handle"
+    handle.Transparency = 1
+    handle.Size = Vector3.new(0.2, 0.2, 0.2)
+    handle.CanCollide = false
+    handle.Parent = tpTool
+    
+    local equipped = false
+    
+    tpTool.Equipped:Connect(function()
+        equipped = true
+    end)
+    
+    tpTool.Unequipped:Connect(function()
+        equipped = false
+    end)
+    
+    tpTool.Activated:Connect(function()
+        if not equipped then return end
+        local mouse = player:GetMouse()
+        local targetPos = mouse.Hit.Position + Vector3.new(0, 3, 0)
+        
+        if root then
+            root.CFrame = CFrame.new(targetPos)
+        end
+    end)
+    
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "Delta",
+        Text = "TP Tool donné ! Invisible. Clique avec l'outil équipé pour TP.",
+        Duration = 5
+    })
+end)
+
+-- Instructions
+local info = Instance.new("TextLabel")
+info.Size = UDim2.new(1, -20, 0, 80)
+info.BackgroundTransparency = 1
+info.Text = "Commandes :\n• Fly : Maintenir Espace (haut) / Shift (bas)\n• Float : Active pour ne pas tomber dans le vide\n• TP Tool : Équipe et clique sur le sol"
+info.TextColor3 = Color3.fromRGB(150, 150, 150)
+info.TextXAlignment = Enum.TextXAlignment.Left
+info.TextYAlignment = Enum.TextYAlignment.Top
+info.TextWrapped = true
+info.Font = Enum.Font.Code
+info.TextSize = 14
+info.Parent = content
+
+content.CanvasSize = UDim2.new(0, 0, 0, listLayout.AbsoluteContentSize.Y + 100)
+
+-- Fly Logic
+local function flyControl()
+    if not flying or not root then return end
+    
+    local cam = workspace.CurrentCamera
+    local moveDir = Vector3.new()
+    
+    if UserInputService:IsKeyDown(Enum.KeyCode.W) then moveDir = moveDir + cam.CFrame.LookVector end
+    if UserInputService:IsKeyDown(Enum.KeyCode.S) then moveDir = moveDir - cam.CFrame.LookVector end
+    if UserInputService:IsKeyDown(Enum.KeyCode.A) then moveDir = moveDir - cam.CFrame.RightVector end
+    if UserInputService:IsKeyDown(Enum.KeyCode.D) then moveDir = moveDir + cam.CFrame.RightVector end
+    if UserInputService:IsKeyDown(Enum.KeyCode.Space) then moveDir = moveDir + Vector3.new(0,1,0) end
+    if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then moveDir = moveDir - Vector3.new(0,1,0) end
+    
+    if moveDir.Magnitude > 0 then
+        moveDir = moveDir.Unit
+    end
+    
+    root.Velocity = moveDir * flySpeed
+end
+
+RunService.RenderStepped:Connect(function()
+    flyControl()
+    
+    -- Noclip refresh
+    if noclipping and character then
+        for _, part in pairs(character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
+    end
+end)
+
+-- Character Respawn
+player.CharacterAdded:Connect(function(newChar)
+    character = newChar
+    humanoid = newChar:WaitForChild("Humanoid")
+    root = newChar:WaitForChild("HumanoidRootPart")
+end)
+
+print("Delta Hacker Script chargé avec succès ! Thème hacker activé.")
